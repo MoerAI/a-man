@@ -1,0 +1,35 @@
+{
+  "name": "ai-account-dashboard",
+  "version": "0.0.1",
+  "private": true,
+  "description": "Multi-tenant AI subscription usage dashboard with auth switching",
+  "type": "module",
+  "scripts": {
+    "dev": "turbo run dev --parallel",
+    "build": "turbo run build",
+    "typecheck": "turbo run typecheck",
+    "lint": "turbo run lint",
+    "test": "turbo run test",
+    "e2e": "turbo run e2e",
+    "clean": "turbo run clean && rm -rf node_modules pnpm-lock.yaml .turbo"
+  },
+  "devDependencies": {
+    "@typescript-eslint/eslint-plugin": "^7.0.0",
+    "@typescript-eslint/parser": "^7.0.0",
+    "eslint": "^9.0.0",
+    "eslint-config-prettier": "^9.0.0",
+    "prettier": "^3.0.0",
+    "turbo": "^2.0.0",
+    "typescript": "^5.4.0",
+    "vitest": "^1.0.0",
+    "playwright": "^1.40.0",
+    "msw": "^2.0.0",
+    "@testing-library/react": "^14.0.0",
+    "@testing-library/dom": "^9.0.0"
+  },
+  "engines": {
+    "node": ">=20.0.0",
+    "pnpm": ">=9.0.0"
+  },
+  "packageManager": "pnpm@10.30.3"
+}

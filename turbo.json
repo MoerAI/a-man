@@ -1,0 +1,32 @@
+{
+  "$schema": "https://turbo.build/json-schema.json",
+  "tasks": {
+    "typecheck": {
+      "outputs": [],
+      "cache": false
+    },
+    "lint": {
+      "outputs": [],
+      "cache": false
+    },
+    "test": {
+      "outputs": ["coverage"],
+      "cache": false
+    },
+    "e2e": {
+      "outputs": [],
+      "cache": false
+    },
+    "build": {
+      "outputs": ["dist", ".next", "build"],
+      "inputs": ["src/**", "package.json", "tsconfig.json"]
+    },
+    "dev": {
+      "cache": false,
+      "persistent": true
+    },
+    "clean": {
+      "cache": false
+    }
+  }
+}

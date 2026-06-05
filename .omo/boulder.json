@@ -1,0 +1,35 @@
+{
+  "schema_version": 2,
+  "active_work_id": "ai-account-dashboard-9026a5bf",
+  "works": {
+    "ai-account-dashboard-9026a5bf": {
+      "work_id": "ai-account-dashboard-9026a5bf",
+      "active_plan": "C:\\Users\\pss\\OneDrive\\Documents\\github\\a-man\\.omo\\plans\\ai-account-dashboard.md",
+      "plan_name": "ai-account-dashboard",
+      "status": "active",
+      "started_at": "2026-06-05T05:34:30.606Z",
+      "updated_at": "2026-06-05T05:34:30.606Z",
+      "session_ids": [
+        "opencode:ses_16a8482d1ffe4qbAjOKOZ2aNuY"
+      ],
+      "session_origins": {
+        "opencode:ses_16a8482d1ffe4qbAjOKOZ2aNuY": "direct"
+      },
+      "agent": "atlas",
+      "task_sessions": {}
+    }
+  },
+  "active_plan": "C:\\Users\\pss\\OneDrive\\Documents\\github\\a-man\\.omo\\plans\\ai-account-dashboard.md",
+  "started_at": "2026-06-05T05:34:30.606Z",
+  "status": "active",
+  "updated_at": "2026-06-05T05:34:30.606Z",
+  "session_ids": [
+    "opencode:ses_16a8482d1ffe4qbAjOKOZ2aNuY"
+  ],
+  "session_origins": {
+    "opencode:ses_16a8482d1ffe4qbAjOKOZ2aNuY": "direct"
+  },
+  "plan_name": "ai-account-dashboard",
+  "task_sessions": {},
+  "agent": "atlas"
+}

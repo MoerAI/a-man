@@ -1,0 +1,22 @@
+{
+  "name": "poll-governor",
+  "version": "0.0.1",
+  "private": true,
+  "description": "Pure in-memory polling budget, backoff, Retry-After, and cache governor",
+  "type": "module",
+  "main": "src/index.ts",
+  "exports": {
+    ".": "./src/index.ts",
+    "./governor": "./src/governor.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "build": "echo 'No build needed for poll-governor package'"
+  },
+  "devDependencies": {
+    "typescript": "^5.4.0",
+    "vitest": "^1.0.0"
+  }
+}

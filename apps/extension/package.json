@@ -1,0 +1,37 @@
+{
+  "name": "extension",
+  "version": "0.0.1",
+  "private": true,
+  "description": "Chrome MV3 host: web-usage collectors, cookie-swap multi-account switching, signed push, and resumable service-worker sweeps",
+  "type": "module",
+  "main": "src/index.ts",
+  "exports": {
+    ".": "./src/index.ts",
+    "./sign": "./src/sign.ts",
+    "./cookie-swap": "./src/cookie-swap.ts",
+    "./collectors": "./src/collectors.ts",
+    "./push": "./src/push.ts",
+    "./sweep": "./src/sweep.ts",
+    "./service-worker-core": "./src/service-worker-core.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "build": "echo 'No build needed for extension app'"
+  },
+  "dependencies": {
+    "adapter-core": "workspace:*",
+    "collector-chatgpt": "workspace:*",
+    "collector-chatgpt-web": "workspace:*",
+    "collector-claude-web": "workspace:*",
+    "hmac": "workspace:*",
+    "secret-guard": "workspace:*",
+    "shared-schema": "workspace:*",
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "typescript": "^5.4.0",
+    "vitest": "^1.0.0"
+  }
+}

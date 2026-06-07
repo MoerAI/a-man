@@ -1,0 +1,29 @@
+{
+  "name": "adapter-kimi",
+  "version": "0.0.1",
+  "private": true,
+  "description": "Kimi (Moonshot) official-tier provider adapter: balance endpoint normalization + 429 TPM utilization inference",
+  "type": "module",
+  "main": "src/index.ts",
+  "exports": {
+    ".": "./src/index.ts",
+    "./adapter": "./src/adapter.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "build": "echo 'No build needed for adapter-kimi package'"
+  },
+  "dependencies": {
+    "adapter-core": "workspace:*",
+    "poll-governor": "workspace:*",
+    "shared-schema": "workspace:*",
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "msw": "^2.0.0",
+    "typescript": "^5.4.0",
+    "vitest": "^1.0.0"
+  }
+}

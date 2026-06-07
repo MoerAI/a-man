@@ -1,0 +1,21 @@
+{
+  "name": "kill-consent",
+  "version": "0.0.1",
+  "private": true,
+  "description": "Per-provider kill-switch registry (G7) and consent ledger gate (G9)",
+  "type": "module",
+  "main": "src/index.ts",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "build": "echo 'No build needed for kill-consent package'"
+  },
+  "devDependencies": {
+    "typescript": "^5.4.0",
+    "vitest": "^1.0.0"
+  }
+}

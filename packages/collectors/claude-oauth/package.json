@@ -1,0 +1,29 @@
+{
+  "name": "collector-claude",
+  "version": "0.0.1",
+  "private": true,
+  "description": "Claude Code OAuth usage collector for CLI-side subscription utilization snapshots",
+  "type": "module",
+  "main": "src/index.ts",
+  "exports": {
+    ".": "./src/index.ts",
+    "./collector": "./src/collector.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "build": "echo 'No build needed for collector-claude package'"
+  },
+  "dependencies": {
+    "adapter-core": "workspace:*",
+    "shared-schema": "workspace:*",
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "msw": "^2.0.0",
+    "typescript": "^5.4.0",
+    "vitest": "^1.0.0"
+  }
+}

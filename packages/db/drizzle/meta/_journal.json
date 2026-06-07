@@ -1,0 +1,20 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1780640725305,
+      "tag": "0000_stiff_hammerhead",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1780641578138,
+      "tag": "0001_task_6_tenant_queries",
+      "breakpoints": true
+    }
+  ]
+}

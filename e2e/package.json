@@ -1,0 +1,35 @@
+{
+  "name": "e2e",
+  "version": "0.0.1",
+  "private": true,
+  "description": "Cross-surface end-to-end integration tests for the AI account usage dashboard pipeline",
+  "type": "module",
+  "scripts": {
+    "e2e": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "db": "workspace:*",
+    "hmac": "workspace:*",
+    "secret-guard": "workspace:*",
+    "shared-schema": "workspace:*",
+    "ingestion-api": "workspace:*",
+    "web": "workspace:*",
+    "collector-claude-web": "workspace:*",
+    "collector-chatgpt-web": "workspace:*",
+    "adapter-core": "workspace:*"
+  },
+  "devDependencies": {
+    "@testing-library/dom": "^9.0.0",
+    "@testing-library/react": "^14.3.1",
+    "@types/react": "^18",
+    "@types/react-dom": "^18",
+    "jsdom": "^24.0.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "typescript": "^5.4.0",
+    "vitest": "^1.0.0"
+  }
+}

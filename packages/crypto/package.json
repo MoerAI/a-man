@@ -1,0 +1,17 @@
+{
+  "name": "crypto",
+  "version": "0.0.1",
+  "private": true,
+  "description": "Tenant-scoped encryption vault helpers",
+  "type": "module",
+  "main": "src/vault.ts",
+  "exports": {
+    ".": "./src/vault.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "build": "echo 'No build needed for crypto package'"
+  }
+}

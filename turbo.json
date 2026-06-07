@@ -9,6 +9,11 @@
       "outputs": [],
       "cache": false
     },
+    "boundary": {
+      "outputs": [],
+      "cache": false,
+      "description": "Check tier-isolation boundaries with dependency-cruiser"
+    },
     "test": {
       "outputs": ["coverage"],
       "cache": false

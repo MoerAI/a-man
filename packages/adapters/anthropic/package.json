@@ -1,0 +1,29 @@
+{
+  "name": "adapter-anthropic",
+  "version": "0.0.1",
+  "private": true,
+  "description": "Anthropic official-tier provider adapter: anthropic-ratelimit header harvest + Admin usage_report normalization",
+  "type": "module",
+  "main": "src/index.ts",
+  "exports": {
+    ".": "./src/index.ts",
+    "./adapter": "./src/adapter.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "build": "echo 'No build needed for adapter-anthropic package'"
+  },
+  "dependencies": {
+    "adapter-core": "workspace:*",
+    "poll-governor": "workspace:*",
+    "shared-schema": "workspace:*",
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "msw": "^2.0.0",
+    "typescript": "^5.4.0",
+    "vitest": "^1.0.0"
+  }
+}

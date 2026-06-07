@@ -1,0 +1,17 @@
+{
+  "manifest_version": 3,
+  "name": "AI Account Usage Collector",
+  "version": "0.0.1",
+  "description": "Collects AI subscription usage from authenticated web sessions and pushes signed normalized metrics to the ingestion API.",
+  "minimum_chrome_version": "110",
+  "permissions": ["cookies", "storage", "alarms"],
+  "host_permissions": [
+    "https://claude.ai/*",
+    "https://chatgpt.com/*"
+  ],
+  "optional_host_permissions": ["https://*/*"],
+  "background": {
+    "service_worker": "service-worker.js",
+    "type": "module"
+  }
+}

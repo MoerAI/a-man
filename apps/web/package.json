@@ -1,0 +1,44 @@
+{
+  "name": "web",
+  "version": "0.0.1",
+  "private": true,
+  "description": "Next.js web server routes for tenant-scoped AI account polling",
+  "type": "module",
+  "main": "src/server/poll.ts",
+  "exports": {
+    ".": "./src/server/poll.ts",
+    "./server/adapters": "./src/server/adapters.ts",
+    "./server/runtime": "./src/server/runtime.ts",
+    "./api/poll": "./src/app/api/cron/poll/route.ts",
+    "./components": "./src/components/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "build": "echo 'No build needed for web route tests'"
+  },
+  "dependencies": {
+    "adapter-anthropic": "workspace:*",
+    "adapter-core": "workspace:*",
+    "adapter-gemini": "workspace:*",
+    "adapter-glm": "workspace:*",
+    "adapter-kimi": "workspace:*",
+    "adapter-openai": "workspace:*",
+    "db": "workspace:*",
+    "poll-governor": "workspace:*",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "secret-guard": "workspace:*",
+    "shared-schema": "workspace:*"
+  },
+  "devDependencies": {
+    "@testing-library/dom": "^9.0.0",
+    "@testing-library/react": "^14.3.1",
+    "@types/react": "^18",
+    "@types/react-dom": "^18",
+    "jsdom": "^24.0.0",
+    "typescript": "^5.4.0",
+    "vitest": "^1.0.0"
+  }
+}

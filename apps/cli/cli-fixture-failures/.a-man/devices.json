@@ -1,0 +1,10 @@
+{
+  "devices": [
+    {
+      "tenantId": "tenant_a",
+      "deviceId": "device_a",
+      "label": "Laptop",
+      "encryptedHmacSecretRef": "local-device-secret:device_a"
+    }
+  ]
+}

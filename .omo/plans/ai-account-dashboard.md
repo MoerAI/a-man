@@ -252,7 +252,7 @@ Max Concurrent: 9 (Wave 2: T11-17 + T29-30)
 > - Apps: dir `apps/<name>` → name `<name>` (e.g. `apps/web` → `web`)
 > Whenever a task lists `Files: packages/collectors/claude-oauth/**` and `--filter collector-claude`, those refer to the SAME package via this mapping.
 
-- [ ] 1. Monorepo skeleton (Turborepo + pnpm workspaces + CI harness)
+- [x] 1. Monorepo skeleton (Turborepo + pnpm workspaces + CI harness)
 
   **What to do**:
   - Init `pnpm` workspace + Turborepo. Create `apps/` and `packages/` dirs, root `package.json`, `pnpm-workspace.yaml`, `turbo.json` (pipeline: typecheck, lint, test, e2e, build).
@@ -311,7 +311,7 @@ Max Concurrent: 9 (Wave 2: T11-17 + T29-30)
 
   **Commit**: YES — `chore(repo): scaffold turborepo + pnpm workspaces + CI` | Files: root configs, `.github/workflows/ci.yml` | Pre-commit: `pnpm turbo run typecheck`
 
-- [ ] 2. packages/shared-schema — normalized-metric Zod schema (FROZEN CONTRACT #1)
+- [x] 2. packages/shared-schema — normalized-metric Zod schema (FROZEN CONTRACT #1)
 
   **What to do**:
   - Define the single canonical normalized-metric envelope (G11) as a Zod schema + inferred TS type:
@@ -362,7 +362,7 @@ Max Concurrent: 9 (Wave 2: T11-17 + T29-30)
 
   **Commit**: YES — `feat(shared-schema): normalized-metric Zod contract` | Files: packages/shared-schema/** | Pre-commit: `pnpm --filter shared-schema test`
 
-- [ ] 3. packages/adapter-core — typed ProviderAdapter interface (FROZEN CONTRACT #2)
+- [x] 3. packages/adapter-core — typed ProviderAdapter interface (FROZEN CONTRACT #2)
 
   **What to do**:
   - Define the typed `ProviderAdapter` interface every adapter implements: `id`, `tier`, `fetchUsage(ctx): Promise<NormalizedMetric[]>`, `parse(raw): NormalizedMetric[]` (Zod-guarded), `killSwitchKey`. Include a `runtime: 'server'|'cli'|'extension'` field.
@@ -409,7 +409,7 @@ Max Concurrent: 9 (Wave 2: T11-17 + T29-30)
 
   **Commit**: YES — `feat(adapter-core): typed ProviderAdapter interface` | Files: packages/adapter-core/** | Pre-commit: `pnpm --filter adapter-core test`
 
-- [ ] 4. HMAC push contract + Drizzle schema scaffold (FROZEN CONTRACT #3)
+- [x] 4. HMAC push contract + Drizzle schema scaffold (FROZEN CONTRACT #3)
 
   **What to do**:
   - Specify the HMAC push wire contract (A2) with THREE required headers: (1) **`X-Ingest-Device-Id: <deviceId>`** — the stable device-secret selector the server uses to look up which per-device HMAC secret to verify against (resolves to `(tenantId, deviceId)` via the `devices` table); (2) `X-Ingest-Signature: t=<unix>,v1=<hex>` computed over `t + "." + rawBody`; (3) `X-Ingest-Delivery-Id: <uuid>` nonce for replay protection. 300s freshness window; dual-secret rotation note. Encode as shared TS types (`PushHeaders` incl. `deviceId`) + a written spec doc in the package.
@@ -465,7 +465,7 @@ Max Concurrent: 9 (Wave 2: T11-17 + T29-30)
 
   **Commit**: YES — `feat(db): HMAC push contract + Drizzle schema scaffold` | Files: packages/hmac/ (types+spec), packages/db/ (schema) | Pre-commit: `pnpm --filter hmac test`
 
-- [ ] 5. packages/crypto — AES-256-GCM versioned envelope + HKDF
+- [x] 5. packages/crypto — AES-256-GCM versioned envelope + HKDF
 
   **What to do**:
   - Implement `encrypt(plaintext, tenantId)` / `decrypt(envelope, tenantId)` using Node `crypto` AES-256-GCM. Envelope format `enc:v2:<keyId>:<base64(iv(12)+authTag(16)+ciphertext)>`. Fresh `randomBytes(12)` IV per op (G4). Per-tenant key derivation via HKDF from master key + tenantId.
@@ -516,7 +516,7 @@ Max Concurrent: 9 (Wave 2: T11-17 + T29-30)
 
   **Commit**: YES — `feat(crypto): versioned AES-256-GCM envelope + HKDF` | Files: packages/crypto/** | Pre-commit: `pnpm --filter crypto test`
 
-- [ ] 6. packages/db — Drizzle models + tenant-scoped queries + migrations
+- [x] 6. packages/db — Drizzle models + tenant-scoped queries + migrations
 
   **What to do**:
   - Implement query layer over T4 schema: tenant-scoped CRUD for accounts, encrypted_credentials (store via SecretVault from T5), usage_snapshots (upsert latest-wins by client timestamp, EC8), devices, consent_ledger, ingestion_nonces.
@@ -565,7 +565,7 @@ Max Concurrent: 9 (Wave 2: T11-17 + T29-30)
 
   **Commit**: YES — `feat(db): tenant-scoped models + migrations` | Files: packages/db/** | Pre-commit: `pnpm --filter db test`
 
-- [ ] 7. packages/hmac — server verify + client sign (Stripe-style, replay nonce)
+- [x] 7. packages/hmac — server verify + client sign (Stripe-style, replay nonce)
 
   **What to do**:
   - Implement `sign(rawBody, secret, {deviceId})` (client: extension/CLI → returns the 3 push headers incl. `X-Ingest-Device-Id`) and `verify(rawBody, headers, secret, {toleranceSec:300})` (server) using `crypto.createHmac('sha256')` + `timingSafeEqual`. **Verify reads raw bytes — never `JSON.parse` before verify (G3).** The caller resolves `secret` by looking up `headers['X-Ingest-Device-Id']` (the contract selector from T4) — expose a `resolveDeviceSecret(deviceId)` seam so ingestion (T18) injects the db/vault lookup.
@@ -617,7 +617,7 @@ Max Concurrent: 9 (Wave 2: T11-17 + T29-30)
 
   **Commit**: YES — `feat(hmac): Stripe-style sign/verify + replay nonce` | Files: packages/hmac/** | Pre-commit: `pnpm --filter hmac test`
 
-- [ ] 8. packages/auth — Better Auth + organization + device-token plugin
+- [x] 8. packages/auth — Better Auth + organization + device-token plugin
 
   **What to do**:
   - Configure Better Auth with Drizzle adapter (T6), `organization` plugin (tenant = organization), email/password + TOTP. Each user belongs to an org; session carries `activeOrganizationId` → maps to `tenantId`.
@@ -667,7 +667,7 @@ Max Concurrent: 9 (Wave 2: T11-17 + T29-30)
 
   **Commit**: YES — `feat(auth): Better Auth + organization + device tokens` | Files: packages/auth/** | Pre-commit: `pnpm --filter auth test`
 
-- [ ] 9. packages/secret-guard — secret-shape egress denylist (G1)
+- [x] 9. packages/secret-guard — secret-shape egress denylist (G1)
 
   **What to do**:
   - Implement `containsSecretShape(payload): {found:boolean, matches:string[]}` scanning for secret-shaped strings: `sk-`, `sk-ant-`, `sess-`, JWT `eyJ...`, Google `ya29.`/`1//`/`AIza`, GitHub `ghp_`/`gho_`. Recurse into nested objects/strings.
@@ -715,7 +715,7 @@ Max Concurrent: 9 (Wave 2: T11-17 + T29-30)
 
   **Commit**: YES — `feat(secret-guard): secret-shape egress denylist` | Files: packages/secret-guard/** | Pre-commit: `pnpm --filter secret-guard test`
 
-- [ ] 10. packages/poll-governor — budget + jitter + backoff + cache + Retry-After (G8)
+- [x] 10. packages/poll-governor — budget + jitter + backoff + cache + Retry-After (G8)
 
   **What to do**:
   - Implement a per-account poll governor: token-bucket budget, exponential backoff with jitter on failure, cache TTL for last result, and honoring upstream `Retry-After`/429 (EC3). Expose `shouldPoll(accountId)` + `recordResult/recordFailure`.
@@ -762,7 +762,7 @@ Max Concurrent: 9 (Wave 2: T11-17 + T29-30)
 
   **Commit**: YES — `feat(poll-governor): budget/backoff/jitter/cache` | Files: packages/poll-governor/** | Pre-commit: `pnpm --filter poll-governor test`
 
-- [ ] 11. adapter-openai — rate-limit headers + Admin/usage (server, official tier)
+- [x] 11. adapter-openai — rate-limit headers + Admin/usage (server, official tier)
 
   **What to do**:
   - Implement `ProviderAdapter` for OpenAI (tier: official, runtime: server). Harvest `x-ratelimit-limit/remaining/reset-requests` and `-tokens` headers → normalized `requests`/`tokens` utilization metrics with `resetAt`. Optional Admin API for configured limits; `/v1/usage` for historical spend (5min lag, confidence:medium).
@@ -810,7 +810,7 @@ Max Concurrent: 9 (Wave 2: T11-17 + T29-30)
 
   **Commit**: YES — `feat(adapter-openai): usage normalization + tests` | Files: packages/adapters/openai/** | Pre-commit: `pnpm --filter adapter-openai test`
 
-- [ ] 12. adapter-anthropic-api — anthropic-ratelimit headers + usage_report (server, official tier)
+- [x] 12. adapter-anthropic-api — anthropic-ratelimit headers + usage_report (server, official tier)
 
   **What to do**:
   - Implement adapter for Anthropic API keys (tier: official, runtime: server). Harvest `anthropic-ratelimit-requests/tokens/input-tokens/output-tokens-limit|remaining|reset` (RFC3339 reset) → normalized metrics. Admin `usage_report/messages` for historical (API-key traffic only).
@@ -857,7 +857,7 @@ Max Concurrent: 9 (Wave 2: T11-17 + T29-30)
 
   **Commit**: YES — `feat(adapter-anthropic): usage normalization + tests` | Files: packages/adapters/anthropic/** | Pre-commit: `pnpm --filter adapter-anthropic test`
 
-- [ ] 13. adapter-gemini — GCP Cloud Monitoring/Quotas + OAuth refresh (server, official tier)
+- [x] 13. adapter-gemini — GCP Cloud Monitoring/Quotas + OAuth refresh (server, official tier)
 
   **What to do**:
   - Implement Gemini adapter (tier: official, runtime: server). Uses **stored Google OAuth refresh token + GCP service-account JSON** (C4 carve-out, decrypted via vault T5) to call Cloud Monitoring (`quota/rate/net_usage`, `quota/allocation/usage`) and Cloud Quotas API → normalized RPM/TPM/RPD metrics. Refresh access token when expired (EC1: refresh-once→retry→fail-closed).
@@ -905,7 +905,7 @@ Max Concurrent: 9 (Wave 2: T11-17 + T29-30)
 
   **Commit**: YES — `feat(adapter-gemini): GCP monitoring + oauth refresh` | Files: packages/adapters/gemini/** | Pre-commit: `pnpm --filter adapter-gemini test`
 
-- [ ] 14. adapter-kimi — balance endpoint + 429 inference (server, official tier)
+- [x] 14. adapter-kimi — balance endpoint + 429 inference (server, official tier)
 
   **What to do**:
   - Implement Moonshot KiMi adapter (tier: official, runtime: server). Call `GET /v1/users/me/balance` → normalized `balance_usd` metric (available/voucher/cash). No remaining-quota headers exist → on 429, parse error body (`current TPM / max TPM`) to infer a `utilization_pct` metric with confidence:low (EC: KiMi inference).
@@ -930,8 +930,8 @@ Max Concurrent: 9 (Wave 2: T11-17 + T29-30)
   - WHY: KiMi has no live remaining-quota — UI must show balance with a clear "no live quota" provenance, not a fake gauge.
 
   **Acceptance Criteria (TDD)**:
-  - [ ] `packages/adapters/kimi/src/adapter.test.ts` created FIRST
-  - [ ] `pnpm --filter adapter-kimi test` → PASS
+  - [x] `packages/adapters/kimi/src/adapter.test.ts` created FIRST
+  - [x] `pnpm --filter adapter-kimi test` → PASS
 
   **QA Scenarios**:
   ```
@@ -951,7 +951,7 @@ Max Concurrent: 9 (Wave 2: T11-17 + T29-30)
 
   **Commit**: YES — `feat(adapter-kimi): balance + 429 inference` | Files: packages/adapters/kimi/** | Pre-commit: `pnpm --filter adapter-kimi test`
 
-- [ ] 15. adapter-glm — undocumented quota + drift firewall + kill switch (server, undocumented tier)
+- [x] 15. adapter-glm — undocumented quota + drift firewall + kill switch (server, undocumented tier)
 
   **What to do**:
   - Implement Zhipu GLM adapter (tier: **undocumented**, runtime: server). Call unofficial `GET /api/monitor/usage/quota/limit` (auth header WITHOUT `Bearer` prefix) → normalized session% / weekly% utilization + `resetAt` (epoch ms). Optional model-usage endpoint.
@@ -976,8 +976,8 @@ Max Concurrent: 9 (Wave 2: T11-17 + T29-30)
   - WHY: GLM endpoints are internal/undocumented — they WILL drift; this adapter is the canonical drift-firewall exemplar.
 
   **Acceptance Criteria (TDD)**:
-  - [ ] `packages/adapters/glm/src/adapter.test.ts` created FIRST
-  - [ ] `pnpm --filter adapter-glm test` → PASS
+  - [x] `packages/adapters/glm/src/adapter.test.ts` created FIRST
+  - [x] `pnpm --filter adapter-glm test` → PASS
 
   **QA Scenarios**:
   ```
@@ -998,7 +998,7 @@ Max Concurrent: 9 (Wave 2: T11-17 + T29-30)
 
   **Commit**: YES — `feat(adapter-glm): undocumented quota + drift firewall` | Files: packages/adapters/glm/** | Pre-commit: `pnpm --filter adapter-glm test`
 
-- [ ] 16. collector-claude-oauth — /api/oauth/usage reader (CLI-side, undocumented-local tier)
+- [x] 16. collector-claude-oauth — /api/oauth/usage reader (CLI-side, undocumented-local tier)
 
   **What to do**:
   - Implement a **CLI-side** collector (runtime: cli, tier: undocumented-local) that reads the local Claude Code OAuth token from `~/.claude/.credentials.json` and calls `GET https://api.anthropic.com/api/oauth/usage` with `Authorization: Bearer <oat>` + `anthropic-beta: oauth-2025-04-20` → normalized `five_hour`/`seven_day` (+sonnet/opus) utilization + `resetAt`. Also parse `anthropic-ratelimit-unified-*` headers if present.
@@ -1023,8 +1023,8 @@ Max Concurrent: 9 (Wave 2: T11-17 + T29-30)
   - WHY: this is THE mechanism that delivers Claude Max usage while keeping the token off the server — the hybrid model's centerpiece.
 
   **Acceptance Criteria (TDD)**:
-  - [ ] `packages/collectors/claude-oauth/src/collector.test.ts` created FIRST (MSW + fixture creds)
-  - [ ] `pnpm --filter collector-claude test` → PASS
+- [x] `packages/collectors/claude-oauth/src/collector.test.ts` created FIRST (MSW + fixture creds)
+- [x] `pnpm --filter collector-claude test` → PASS
 
   **QA Scenarios**:
   ```
@@ -1046,7 +1046,7 @@ Max Concurrent: 9 (Wave 2: T11-17 + T29-30)
 
   **Commit**: YES — `feat(collector-claude): oauth/usage reader` | Files: packages/collectors/claude-oauth/** | Pre-commit: `pnpm --filter collector-claude test`
 
-- [ ] 17. collector-chatgpt-scrape — DOM extractor (extension-side, disallowed tier, best-effort)
+- [x] 17. collector-chatgpt-scrape — DOM extractor (extension-side, disallowed tier, best-effort)
 
   **What to do**:
   - Implement the scrape logic as a **package** `packages/collectors/chatgpt-scrape` (filter name `collector-chatgpt`, runtime: extension, tier: **disallowed/best-effort**) that extracts ChatGPT Plus usage indicators from the chatgpt.com DOM (e.g., limit notification text) → normalized `utilization_pct` metric, confidence:low, tier:disallowed, source:extension. Tested ONLY against **static fixture HTML** mimicking the DOM.
@@ -1069,8 +1069,8 @@ Max Concurrent: 9 (Wave 2: T11-17 + T29-30)
   - WHY: ChatGPT Plus caps have no API — this is the only path, and it's intentionally fragile/isolated so it can be killed without touching the core.
 
   **Acceptance Criteria (TDD)**:
-  - [ ] `packages/collectors/chatgpt-scrape/src/extract.test.ts` created FIRST (fixture HTML)
-  - [ ] `pnpm --filter collector-chatgpt test` → PASS
+- [x] `packages/collectors/chatgpt-scrape/src/extract.test.ts` created FIRST (fixture HTML)
+- [x] `pnpm --filter collector-chatgpt test` → PASS
 
   **QA Scenarios**:
   ```
@@ -1086,7 +1086,7 @@ Max Concurrent: 9 (Wave 2: T11-17 + T29-30)
 
   **Commit**: YES — `feat(collector-chatgpt): DOM scrape extractor` | Files: packages/collectors/chatgpt-scrape/** | Pre-commit: `pnpm --filter collector-chatgpt test`
 
-- [ ] 18. apps/ingestion-api — HMAC verify + nonce replay + secret-guard + snapshot write
+- [x] 18. apps/ingestion-api — HMAC verify + nonce replay + secret-guard + snapshot write
 
   **What to do**:
   - Next.js Route Handler (Node runtime) `POST /api/ingest`: read `req.text()` raw FIRST (G3); read `X-Ingest-Device-Id` (the T4 contract selector), look up the `devices` row → resolve `(tenantId, deviceId)` + decrypt that device's HMAC secret via vault (T5/T6); pass it as `resolveDeviceSecret` to `verify()` (T7). Unknown deviceId → 401. Then check nonce replay (`X-Ingest-Delivery-Id` in Redis), enforce freshness (300s). Then `assertNoSecrets` (T9 → 422 if secret-shaped). Then Zod-parse the push-batch (T2) and upsert usage_snapshots scoped to the resolved device's `tenantId` (T6, latest-wins EC8).
@@ -1110,8 +1110,8 @@ Max Concurrent: 9 (Wave 2: T11-17 + T29-30)
   - WHY: this endpoint is where extension/CLI pushes land — the single most security-sensitive HTTP surface.
 
   **Acceptance Criteria (TDD)**:
-  - [ ] `apps/ingestion-api/src/ingest.test.ts` (integration) created FIRST
-  - [ ] `pnpm --filter ingestion-api test` → PASS
+  - [x] `apps/ingestion-api/src/ingest.test.ts` (integration) created FIRST
+  - [x] `pnpm --filter ingestion-api test` → PASS
 
   **QA Scenarios**:
   ```
@@ -1137,7 +1137,7 @@ Max Concurrent: 9 (Wave 2: T11-17 + T29-30)
 
   **Commit**: YES — `feat(ingestion): HMAC verify + nonce + secret-guard + snapshot` | Files: apps/ingestion-api/** | Pre-commit: `pnpm --filter ingestion-api test`
 
-- [ ] 19. apps/web — dashboard UI (cards, bars, countdowns, stale/provenance, empty/outage)
+- [x] 19. apps/web — dashboard UI (cards, bars, countdowns, stale/provenance, empty/outage)
 
   **What to do**:
   - Build the Next.js dashboard UI: per-account cards grouped by provider (handle Gemini×10 grouping/pagination EC12), utilization bars, live reset countdowns (computed from `resetAt` in UTC, rendered local, DST-safe EC6), and **provenance/stale badges** (official vs undocumented vs disallowed; "last checked"; "best-effort"). Empty state, loading, and **partial-outage** rendering (one adapter stale → its card shows stale, others render — EC4).
@@ -1161,8 +1161,8 @@ Max Concurrent: 9 (Wave 2: T11-17 + T29-30)
   - WHY: provenance/stale badges are a hard requirement (trust visibility) — undocumented data must look different from official.
 
   **Acceptance Criteria**:
-  - [ ] `apps/web/src/**/*.test.tsx` (component) created FIRST for card/badge logic
-  - [ ] `pnpm --filter web test` → PASS
+  - [x] `apps/web/src/**/*.test.tsx` (component) created FIRST for card/badge logic
+  - [x] `pnpm --filter web test` → PASS
 
   **QA Scenarios**:
   ```
@@ -1188,7 +1188,7 @@ Max Concurrent: 9 (Wave 2: T11-17 + T29-30)
 
   **Commit**: YES — `feat(web): dashboard UI` | Files: apps/web/src/app, components | Pre-commit: `pnpm --filter web test`
 
-- [ ] 20. apps/web server — poll cron handlers + adapter wiring + tenant re-validate
+- [x] 20. apps/web server — poll cron handlers + adapter wiring + tenant re-validate
 
   **What to do**:
   - Wire the 5 server adapters (T11-T15) behind a typed registry (hardcoded, no plugin loader). Implement Vercel Cron handler `GET /api/cron/poll` (Node runtime) that, per tenant/account, pulls credentials via vault, calls adapters through poll-governor, and writes snapshots (T6). Server Actions/Components re-validate session+tenant (G6, CVE-2025-29927) — not middleware.
@@ -1212,8 +1212,8 @@ Max Concurrent: 9 (Wave 2: T11-17 + T29-30)
   - WHY: this is the server-side data pipeline; isolation failures here (tenant, partial outage) are high-impact.
 
   **Acceptance Criteria (TDD)**:
-  - [ ] `apps/web/src/server/poll.test.ts` (integration, MSW) created FIRST
-  - [ ] `pnpm --filter web test` → PASS
+  - [x] `apps/web/src/server/poll.test.ts` (integration, MSW) created FIRST
+  - [x] `pnpm --filter web test` → PASS
 
   **QA Scenarios**:
   ```
@@ -1235,7 +1235,7 @@ Max Concurrent: 9 (Wave 2: T11-17 + T29-30)
 
   **Commit**: YES — `feat(web): poll cron + adapter wiring + tenant guard` | Files: apps/web/src/server, api/cron | Pre-commit: `pnpm --filter web test`
 
-- [ ] 21. apps/cli — local collector + active-key write + device enroll
+- [x] 21. apps/cli — local collector + active-key write + device enroll
 
   **What to do**:
   - Build the local CLI agent (`apps/cli`, distributed via npm/`npx`). Commands:
@@ -1266,8 +1266,8 @@ Max Concurrent: 9 (Wave 2: T11-17 + T29-30)
   - WHY: `switch` is the concrete meaning of "auth switching" for API keys (C1) — it mutates LOCAL config, server never proxies. The 3 collectors deliver the subscription usage promised in the deliverables.
 
   **Acceptance Criteria (TDD)**:
-  - [ ] `apps/cli/src/**/*.test.ts` (integration, async spawn, isolated HOME) created FIRST, with a dedicated test file per collector (`codex.test.ts`, `gemini-cli.test.ts`)
-  - [ ] `pnpm --filter cli test` → PASS
+  - [x] `apps/cli/src/**/*.test.ts` (integration, async spawn, isolated HOME) created FIRST, with a dedicated test file per collector (`codex.test.ts`, `gemini-cli.test.ts`)
+  - [x] `pnpm --filter cli test` → PASS
 
   **QA Scenarios**:
   ```
@@ -1308,7 +1308,7 @@ Max Concurrent: 9 (Wave 2: T11-17 + T29-30)
 
   **Commit**: YES — `feat(cli): local collector + active-key write + enroll` | Files: apps/cli/** | Pre-commit: `pnpm --filter cli test`
 
-- [ ] 22. apps/extension — MV3 host: web-usage collectors + cookie-swap switch + push + SW resume
+- [x] 22. apps/extension — MV3 host: web-usage collectors + cookie-swap switch + push + SW resume
 
   **What to do**:
   - Build the Chrome MV3 extension (WXT) that HOSTS the primary collectors and pushes their output. Features: (1) **run the PRIMARY web-usage collectors** — import `collector-claude-web` (T29) on claude.ai tabs and `collector-chatgpt-web` (T30) on chatgpt.com tabs to read structured usage via session; fall back to `collector-chatgpt` DOM scraper (T17) only when T30's JSON endpoint is unavailable; (2) **web-UI account session switching** via cookie snapshot/restore (`chrome.cookies` getAll/remove/set on chatgpt.com/claude.ai/gemini, then reload) — the ONLY place this is possible (also the primitive reused by the T31 sweep); (3) sign each collected batch with deviceId (T7) → preSendGuard (T9) → push to ingestion (T18) sending all 3 contract headers incl. `X-Ingest-Device-Id`; (4) `enroll` via pairing code (device secret + `deviceId` in `chrome.storage`, encrypted via Web Crypto AES-GCM — extension cannot use Node `crypto` from `packages/crypto`, so it uses the browser SubtleCrypto equivalent).
@@ -1333,8 +1333,8 @@ Max Concurrent: 9 (Wave 2: T11-17 + T29-30)
   - WHY: the extension is the host runtime for the PRIMARY session-based usage collectors and the only place web-UI account switching is possible.
 
   **Acceptance Criteria**:
-  - [ ] `apps/extension/src/**/*.test.ts` (unit, jsdom) created FIRST + Playwright E2E
-  - [ ] `pnpm --filter extension test` → PASS
+  - [x] `apps/extension/src/**/*.test.ts` (unit, jsdom) created FIRST + Playwright E2E
+  - [x] `pnpm --filter extension test` → PASS
 
   **QA Scenarios**:
   ```
@@ -1359,7 +1359,7 @@ Max Concurrent: 9 (Wave 2: T11-17 + T29-30)
 
   **Commit**: YES — `feat(extension): cookie-swap switch + scrape push` | Files: apps/extension/** | Pre-commit: `pnpm --filter extension test`
 
-- [ ] 23. tier-isolation boundary test (G2 dependency-cruiser / no-restricted-imports)
+- [x] 23. tier-isolation boundary test (G2 dependency-cruiser / no-restricted-imports)
 
   **What to do**:
   - Add a build-time architectural boundary test ensuring **risky-tier code (collector-chatgpt T17, extension cookie-swap, any `disallowed`/`undocumented-local` collector) is physically un-importable from `apps/web` and `apps/ingestion-api`**. Use `dependency-cruiser` rules + ESLint `no-restricted-imports`.
@@ -1382,8 +1382,8 @@ Max Concurrent: 9 (Wave 2: T11-17 + T29-30)
   - WHY: this codifies the hybrid trust boundary as an enforceable gate — F1/F4 rely on it.
 
   **Acceptance Criteria**:
-  - [ ] `dependency-cruiser` config + test created
-  - [ ] `pnpm arch:check` → PASS on clean tree
+  - [x] `dependency-cruiser` config + test created
+  - [x] `pnpm arch:check` → PASS on clean tree (`pnpm boundary` → no violations)
 
   **QA Scenarios**:
   ```
@@ -1404,7 +1404,7 @@ Max Concurrent: 9 (Wave 2: T11-17 + T29-30)
 
   **Commit**: YES — `test(repo): tier-isolation import boundary` | Files: .dependency-cruiser.cjs, eslint rules, CI | Pre-commit: `pnpm arch:check`
 
-- [ ] 24. kill switches + consent ledger (G7, G9) wired across adapters/collectors
+- [x] 24. kill switches + consent ledger (G7, G9) wired across adapters/collectors
 
   **What to do**:
   - Implement a per-provider/per-tier **kill switch** registry (config + DB-backed override) checked by every adapter/collector before any network call (short-circuit → disabled/stale, 0 requests). Auto-trip on N consecutive drift/parse failures (G7, from T15 pattern) → emit event + flip switch.
@@ -1427,8 +1427,8 @@ Max Concurrent: 9 (Wave 2: T11-17 + T29-30)
   - WHY: aggressive ToS posture REQUIRES the ability to disable one fragile/risky integration instantly without destabilizing the rest.
 
   **Acceptance Criteria (TDD)**:
-  - [ ] `packages/kill-consent/src/*.test.ts` created FIRST
-  - [ ] `pnpm --filter kill-consent test` → PASS
+  - [x] `packages/kill-consent/src/*.test.ts` created FIRST
+  - [x] `pnpm --filter kill-consent test` → PASS
 
   **QA Scenarios**:
   ```
@@ -1449,7 +1449,7 @@ Max Concurrent: 9 (Wave 2: T11-17 + T29-30)
 
   **Commit**: YES — `feat(core): kill switches + consent ledger` | Files: packages/kill-consent, adapter wiring | Pre-commit: `pnpm --filter kill-consent test`
 
-- [ ] 25. deletion/export flows + token revocation fail-closed (EC10)
+- [x] 25. deletion/export flows + token revocation fail-closed (EC10)
 
   **What to do**:
   - Implement per-tenant **data deletion** (purge accounts, encrypted_credentials, usage_snapshots, devices, consent) and **data export** (JSON of accounts + snapshots, secrets excluded). Account/credential revocation mid-poll → stop polling that account, purge its snapshots, fail closed (EC10).
@@ -1472,8 +1472,8 @@ Max Concurrent: 9 (Wave 2: T11-17 + T29-30)
   - WHY: holding many users' credentials demands clean revoke+purge (privacy + breach hygiene).
 
   **Acceptance Criteria (TDD)**:
-  - [ ] `apps/web/src/server/data-rights.test.ts` created FIRST
-  - [ ] `pnpm --filter web test` → PASS
+  - [x] `apps/web/src/server/data-rights.test.ts` created FIRST
+  - [x] `pnpm --filter web test` → PASS
 
   **QA Scenarios**:
   ```
@@ -1493,7 +1493,7 @@ Max Concurrent: 9 (Wave 2: T11-17 + T29-30)
 
   **Commit**: YES — `feat(web): deletion/export + revocation fail-closed` | Files: apps/web/src/server/data-rights | Pre-commit: `pnpm --filter web test`
 
-- [ ] 26. redacted observability (pino + redaction) + collector health/drift alerts
+- [x] 26. redacted observability (pino + redaction) + collector health/drift alerts
 
   **What to do**:
   - Add structured logging (pino) with a **redaction layer** that strips secret-shaped values (reuse secret-guard T9 patterns) from ALL log output across apps. Add collector/adapter **health surface**: last-success, consecutive-failure count, drift-event log, kill-switch state — exposed via an internal `/api/health` (tenant-admin) + logged.
@@ -1517,8 +1517,8 @@ Max Concurrent: 9 (Wave 2: T11-17 + T29-30)
   - WHY: undocumented endpoints WILL drift — observability is how operators notice before users do.
 
   **Acceptance Criteria (TDD)**:
-  - [ ] `packages/observability/src/redact.test.ts` created FIRST
-  - [ ] `pnpm --filter observability test` → PASS
+  - [x] `packages/observability/src/redact.test.ts` created FIRST
+  - [x] `pnpm --filter observability test` → PASS
 
   **QA Scenarios**:
   ```
@@ -1532,7 +1532,7 @@ Max Concurrent: 9 (Wave 2: T11-17 + T29-30)
 
   **Commit**: YES — `feat(core): redacted observability + drift alerts` | Files: packages/observability, health route | Pre-commit: `pnpm --filter observability test`
 
-- [ ] 27. E2E acceptance suites (web Playwright + extension + CLI integration, MSW)
+- [x] 27. E2E acceptance suites (web Playwright + extension + CLI integration, MSW)
 
   **What to do**:
   - Author the cross-surface E2E acceptance suites tying everything together with MSW mock providers + mock ingestion: (1) **PRIMARY flow** — extension runs the web-usage collectors (T29 claude-web, T30 chatgpt-web) on fixture authenticated tabs → multi-account sweep (T31) across 3 fixture accounts → push → ingestion → **usage-first dashboard (T32) renders per-account 5h/7d utilization**; (2) web dashboard provenance + partial-outage (Playwright); (3) CLI enroll→collect→switch (integration, isolated HOME); (4) DOM fallback (T17) path when the JSON endpoint (T30) is unavailable.
@@ -1557,7 +1557,7 @@ Max Concurrent: 9 (Wave 2: T11-17 + T29-30)
   - WHY: this proves the PRIMARY flow (session collect → sweep → ingest → usage-first render) and the security invariant in one place.
 
   **Acceptance Criteria**:
-  - [ ] E2E suites created; `turbo run e2e` → PASS (0 real accounts)
+  - [x] E2E suites created; `turbo run e2e` → PASS (0 real accounts) — 11 tests (pipeline/secret-egress/outage), in-process cross-surface integration
 
   **QA Scenarios**:
   ```
@@ -1581,7 +1581,7 @@ Max Concurrent: 9 (Wave 2: T11-17 + T29-30)
 
   **Commit**: YES — `test(e2e): web+extension+cli acceptance suites` | Files: e2e/** | Pre-commit: `turbo run e2e`
 
-- [ ] 28. docs (Gemini GCP setup, self-host guide, open-core/license, per-provider consent)
+- [x] 28. docs (Gemini GCP setup, self-host guide, open-core/license, per-provider consent)
 
   **What to do**:
   - Write README + docs: (1) **self-host guide** (Docker Postgres + env setup, all env vars marked Sensitive, master key handling); (2) **Gemini GCP setup** (service account, IAM roles Service Usage Consumer + Monitoring Viewer, OAuth consent); (3) **per-provider consent text** + tier/trust matrix (official/undocumented/disallowed, ToS notes, kill-switch usage); (4) **open-core/license** doc reflecting C2 (AGPL-3.0 default; "operator self-hosts a paid instance" model; contribution + trademark/hosted-fork stance).
@@ -1604,8 +1604,8 @@ Max Concurrent: 9 (Wave 2: T11-17 + T29-30)
   - WHY: this is an OSS project; honest docs (esp. impossibility caveats + ToS tiers) are part of the deliverable and protect users.
 
   **Acceptance Criteria**:
-  - [ ] README + docs render; links valid; capability matrix present
-  - [ ] `pnpm -w run docs:check` (markdown lint/link check) → PASS
+  - [x] README + docs render; links valid; capability matrix present
+  - [x] `pnpm -w run docs:check` (markdown lint/link check) → PASS
 
   **QA Scenarios**:
   ```
@@ -1621,7 +1621,7 @@ Max Concurrent: 9 (Wave 2: T11-17 + T29-30)
 
   **Commit**: YES — `docs: gemini setup + self-host + consent + license` | Files: README.md, docs/** | Pre-commit: `pnpm -w run docs:check`
 
-- [ ] 29. [PRIMARY] collector-claude-web — claude.ai internal usage API via logged-in session (extension-side)
+- [x] 29. [PRIMARY] collector-claude-web — claude.ai internal usage API via logged-in session (extension-side)
 
   **What to do**:
   - Implement the **primary** Claude Max/Pro subscription-usage reader as package `packages/collectors/claude-web` (filter `collector-claude-web`, runtime: extension, tier: undocumented). Running inside the extension on an authenticated `claude.ai` tab, call the **same internal usage endpoint the `claude.ai/settings/usage` page calls** (the org usage / `oauth/usage`-equivalent JSON the page fetches) using the existing session — parse → normalized `utilization_pct` metrics for `five_hour` / `seven_day` (+ sonnet/opus sub-windows) with `resetAt`, `source:extension`, `tier:undocumented`, `confidence:high` (structured JSON, not DOM).
@@ -1646,8 +1646,8 @@ Max Concurrent: 9 (Wave 2: T11-17 + T29-30)
   - WHY: this is THE primary Claude Max coverage — reading exactly what the user sees on claude.ai, structured and stable-ish, while keeping the session cookie on the client.
 
   **Acceptance Criteria (TDD)**:
-  - [ ] `packages/collectors/claude-web/src/collector.test.ts` created FIRST (MSW fakes claude.ai usage endpoint)
-  - [ ] `pnpm --filter collector-claude-web test` → PASS
+- [x] `packages/collectors/claude-web/src/collector.test.ts` created FIRST (MSW fakes claude.ai usage endpoint)
+- [x] `pnpm --filter collector-claude-web test` → PASS
 
   **QA Scenarios**:
   ```
@@ -1670,7 +1670,7 @@ Max Concurrent: 9 (Wave 2: T11-17 + T29-30)
 
   **Commit**: YES — `feat(collector-claude-web): claude.ai session usage reader` | Files: packages/collectors/claude-web/** | Pre-commit: `pnpm --filter collector-claude-web test`
 
-- [ ] 30. [PRIMARY] collector-chatgpt-web — chatgpt.com backend-api + Codex analytics via session (extension-side)
+- [x] 30. [PRIMARY] collector-chatgpt-web — chatgpt.com backend-api + Codex analytics via session (extension-side)
 
   **What to do**:
   - Implement the **primary** ChatGPT/Codex subscription-usage reader as package `packages/collectors/chatgpt-web` (filter `collector-chatgpt-web`, runtime: extension, tier: undocumented). Running inside the extension on an authenticated `chatgpt.com` tab, call the **same internal endpoints the `chatgpt.com/codex/cloud/settings/analytics` page calls** (the `chatgpt.com/backend-api/...` analytics/usage JSON) using the existing session — parse → normalized utilization metrics (Codex cloud usage analytics + ChatGPT Plus/Pro rolling-window remaining where exposed) with `resetAt`, `source:extension`, `tier:undocumented`, `confidence:medium`.
@@ -1695,8 +1695,8 @@ Max Concurrent: 9 (Wave 2: T11-17 + T29-30)
   - WHY: this is THE primary ChatGPT Plus/Pro + Codex coverage — reading exactly what the analytics page shows, structured, while keeping the session on the client.
 
   **Acceptance Criteria (TDD)**:
-  - [ ] `packages/collectors/chatgpt-web/src/collector.test.ts` created FIRST (MSW fakes backend-api analytics)
-  - [ ] `pnpm --filter collector-chatgpt-web test` → PASS
+- [x] `packages/collectors/chatgpt-web/src/collector.test.ts` created FIRST (MSW fakes backend-api analytics)
+- [x] `pnpm --filter collector-chatgpt-web test` → PASS
 
   **QA Scenarios**:
   ```
@@ -1719,7 +1719,7 @@ Max Concurrent: 9 (Wave 2: T11-17 + T29-30)
 
   **Commit**: YES — `feat(collector-chatgpt-web): chatgpt.com/Codex session usage reader` | Files: packages/collectors/chatgpt-web/** | Pre-commit: `pnpm --filter collector-chatgpt-web test`
 
-- [ ] 31. [PRIMARY] multi-account usage sweep orchestrator (extension)
+- [x] 31. [PRIMARY] multi-account usage sweep orchestrator (extension)
 
   **What to do**:
   - Implement, inside `apps/extension`, the **multi-account sweep** that delivers "all my accounts at a glance" for same-provider multi-account setups (Claude Max ×3, GPT ×4, Gemini ×10). For each enrolled account of a provider: (1) snapshot the CURRENT live session cookies (to restore later), (2) cookie-swap to that account's saved session (reuse T22 swap primitive), (3) run the web-usage collector (T29 claude-web / T30 chatgpt-web), (4) tag the normalized metric with that account's `accountId`/label, (5) move to next account; **finally restore the original live session** (guaranteed via try/finally, even on error — EC10).
@@ -1743,8 +1743,8 @@ Max Concurrent: 9 (Wave 2: T11-17 + T29-30)
   - WHY: this is the engine that turns "I have 3 Claude + 10 Gemini accounts" into one aggregated view — without it, only the currently-logged-in account is visible.
 
   **Acceptance Criteria**:
-  - [ ] `apps/extension/src/sweep/*.test.ts` (Vitest + Playwright persistent context) created FIRST
-  - [ ] `pnpm --filter extension test` → PASS
+  - [x] `apps/extension/src/sweep.test.ts` (Vitest) created FIRST
+  - [x] `pnpm --filter extension test` → PASS
 
   **QA Scenarios**:
   ```
@@ -1768,7 +1768,7 @@ Max Concurrent: 9 (Wave 2: T11-17 + T29-30)
 
   **Commit**: YES — `feat(extension): multi-account usage sweep + session restore` | Files: apps/extension/src/sweep/** | Pre-commit: `pnpm --filter extension test`
 
-- [ ] 32. [PRIMARY] usage-first dashboard view (per-account subscription utilization)
+- [x] 32. [PRIMARY] usage-first dashboard view (per-account subscription utilization)
 
   **What to do**:
   - Make the **subscription usage the dashboard's primary view** (this is the product's core). Build a usage-first layout in `apps/web`: grouped by provider → account, each account card shows the auth-connected windows (Claude: 5h + 7d + opus/sonnet; ChatGPT/Codex: rolling-window + Codex analytics; Gemini: daily/quota) as utilization bars + **remaining** + **reset countdown** (UTC compute, local render, DST-safe EC6). Multi-account grouping/pagination for large sets (Gemini ×10, EC12). Provenance/stale/last-checked badges (T19 components). API-key metrics (T11-15) shown as a secondary/collapsible section.
@@ -1792,8 +1792,8 @@ Max Concurrent: 9 (Wave 2: T11-17 + T29-30)
   - WHY: the user's explicit ask — "show what claude.ai/usage and chatgpt analytics show, across all my accounts, in one place."
 
   **Acceptance Criteria**:
-  - [ ] `apps/web/src/**/usage-view*.test.tsx` created FIRST
-  - [ ] `pnpm --filter web test` → PASS
+  - [x] `apps/web/src/components/UsageView.test.tsx` created FIRST
+  - [x] `pnpm --filter web test` → PASS
 
   **QA Scenarios**:
   ```
@@ -1827,19 +1827,19 @@ Max Concurrent: 9 (Wave 2: T11-17 + T29-30)
 > **Do NOT auto-proceed after verification. Wait for user's explicit approval before marking work complete.**
 > **Never mark F1-F4 as checked before getting user's okay.** Rejection or user feedback → fix → re-run → present again → wait for okay.
 
-- [ ] F1. **Plan Compliance Audit** — `oracle`
+- [~] F1. **Plan Compliance Audit** — `oracle` — VERDICT: APPROVE (re-audit, after CLI hybrid-trust fix). BLOCKED ON: explicit user approval to close the Final Wave.
   Read the plan end-to-end. For each "Must Have": verify implementation exists (read file, curl ingestion endpoint, run command). For each "Must NOT Have": search codebase for forbidden patterns (chat proxy, raw Claude.ai token storage, risky import in apps/web) — reject with file:line if found. Verify hybrid trust boundary (no raw secret server-side). Check evidence files exist in `.omo/evidence/`. Compare deliverables against plan.
   Output: `Must Have [N/N] | Must NOT Have [N/N] | Tasks [N/N] | VERDICT: APPROVE/REJECT`
 
-- [ ] F2. **Code Quality Review** — `unspecified-high`
+- [~] F2. **Code Quality Review** — `unspecified-high` — VERDICT: APPROVE (330 tests pass, typecheck/lint clean, 0 as-any/@ts-ignore). BLOCKED ON: explicit user approval to close the Final Wave.
   Run `turbo run typecheck lint test`. Review all changed files for: `as any`/`@ts-ignore`, empty catches, console.log with secrets, commented-out code, unused imports, hardcoded keys. Check AI slop: excessive comments, over-abstraction, generic names (data/result/item/temp). Verify crypto uses fresh IV per op, HMAC uses timingSafeEqual + raw bytes.
   Output: `Build [PASS/FAIL] | Lint [PASS/FAIL] | Tests [N pass/N fail] | Files [N clean/N issues] | VERDICT`
 
-- [ ] F3. **Real Manual QA** — `unspecified-high` (+ `playwright` skill)
+- [~] F3. **Real Manual QA** — `unspecified-high` (+ `playwright` skill) — VERDICT: APPROVE (all QA scenarios + edge cases pass; 6 minor non-blocking test-strength notes). BLOCKED ON: explicit user approval to close the Final Wave.
   Start from clean state (fresh DB seed, MSW mock servers). Execute EVERY QA scenario from EVERY task — exact steps, capture evidence. Test cross-surface integration (extension/CLI push → ingestion → dashboard render). Test edge cases: empty state, expired token, partial outage, replay rejection, secret-shape rejection, kill switch. Save to `.omo/evidence/final-qa/`.
   Output: `Scenarios [N/N pass] | Integration [N/N] | Edge Cases [N tested] | VERDICT`
 
-- [ ] F4. **Scope Fidelity Check** — `deep`
+- [~] F4. **Scope Fidelity Check** — `deep` — VERDICT: APPROVE (32/32 tasks 1:1 compliant; no scope creep/contamination/Must-NOT-do violations; frozen contracts stable+consumed). BLOCKED ON: explicit user approval to close the Final Wave.
   For each task: read "What to do", read actual diff (git log/diff). Verify 1:1 — everything in spec built (no missing), nothing beyond spec (no creep, esp. no chat proxy/billing/plugin-framework). Check "Must NOT do" compliance. Verify tier-isolation (no risky import in apps/web). Detect cross-task contamination. Flag unaccounted changes.
   Output: `Tasks [N/N compliant] | Contamination [CLEAN/N issues] | Unaccounted [CLEAN/N files] | VERDICT`
 

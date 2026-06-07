@@ -1,0 +1,45 @@
+{
+  "forbidden": [
+    {
+      "name": "no-extension-collectors-in-server",
+      "comment": "Extension-only collectors (claude-web, chatgpt-web) must not be imported into server packages (ingestion-api)",
+      "severity": "error",
+      "from": {
+        "path": "^apps/ingestion-api"
+      },
+      "to": {
+        "path": "^packages/collectors/(claude-web|chatgpt-web|chatgpt-scrape)"
+      }
+    },
+    {
+      "name": "no-extension-collectors-in-adapters",
+      "comment": "Extension-only collectors must not be imported into adapter packages",
+      "severity": "error",
+      "from": {
+        "path": "^packages/adapters"
+      },
+      "to": {
+        "path": "^packages/collectors/(claude-web|chatgpt-web|chatgpt-scrape)"
+      }
+    },
+    {
+      "name": "no-extension-collectors-in-core",
+      "comment": "Extension-only collectors must not be imported into core packages (adapter-core, db, hmac, etc)",
+      "severity": "error",
+      "from": {
+        "path": "^packages/(adapter-core|db|hmac|secret-guard|poll-governor|auth|crypto)"
+      },
+      "to": {
+        "path": "^packages/collectors/(claude-web|chatgpt-web|chatgpt-scrape)"
+      }
+    }
+  ],
+  "options": {
+    "doNotFollow": {
+      "path": "node_modules"
+    },
+    "exclude": {
+      "path": "(node_modules|dist|\\.turbo|\\.next|\\.output|\\.wxt)"
+    }
+  }
+}

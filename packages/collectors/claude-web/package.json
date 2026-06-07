@@ -1,0 +1,28 @@
+{
+  "name": "collector-claude-web",
+  "version": "0.0.1",
+  "private": true,
+  "description": "Claude Web extension-side undocumented usage collector",
+  "type": "module",
+  "main": "src/index.ts",
+  "exports": {
+    ".": "./src/index.ts",
+    "./collector": "./src/collector.ts"
+  },
+  "scripts": {
+    "typecheck": "node -e \"const { spawnSync } = require('node:child_process'); const hasLint = process.argv.slice(1).includes('lint'); let result = spawnSync('tsc', ['--noEmit'], { stdio: 'inherit', shell: true }); if (result.status) process.exit(result.status); if (hasLint) { result = spawnSync('eslint', ['.'], { stdio: 'inherit', shell: true }); process.exit(result.status ?? 1); }\"",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "build": "echo 'No build needed for collector-claude-web package'"
+  },
+  "dependencies": {
+    "adapter-core": "workspace:*",
+    "shared-schema": "workspace:*",
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "msw": "^2.0.0",
+    "typescript": "^5.4.0",
+    "vitest": "^1.0.0"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "name": "db",
+  "version": "0.0.1",
+  "private": true,
+  "description": "Drizzle schema scaffold for AI account dashboard",
+  "type": "module",
+  "main": "src/index.ts",
+  "exports": {
+    ".": "./src/index.ts",
+    "./schema": "./src/schema.ts",
+    "./queries": "./src/queries.ts",
+    "./migrations": "./src/migrations.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "build": "echo 'No build needed for db package'"
+  },
+  "dependencies": {
+    "drizzle-orm": "^0.44.7"
+  },
+  "devDependencies": {
+    "drizzle-kit": "^0.31.6",
+    "typescript": "^5.4.0",
+    "vitest": "^1.0.0"
+  }
+}

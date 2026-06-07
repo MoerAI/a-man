@@ -35,5 +35,53 @@ export default [
       'no-console': ['warn', { allow: ['warn', 'error'] }]
     }
   },
+  {
+    files: ['apps/ingestion-api/**/*.ts', 'apps/ingestion-api/**/*.tsx'],
+    rules: {
+      'no-restricted-imports': [
+        'error',
+        {
+          patterns: [
+            {
+              group: ['collector-claude-web', 'collector-chatgpt-web', 'collector-chatgpt-scrape'],
+              message: 'Extension-only collectors cannot be imported into server packages. These are designed for browser extension runtime only.'
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    files: ['packages/adapters/**/*.ts', 'packages/adapters/**/*.tsx'],
+    rules: {
+      'no-restricted-imports': [
+        'error',
+        {
+          patterns: [
+            {
+              group: ['collector-claude-web', 'collector-chatgpt-web', 'collector-chatgpt-scrape'],
+              message: 'Extension-only collectors cannot be imported into adapter packages. Adapters are server-side only.'
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    files: ['packages/(adapter-core|db|hmac|secret-guard|poll-governor|auth|crypto)/**/*.ts', 'packages/(adapter-core|db|hmac|secret-guard|poll-governor|auth|crypto)/**/*.tsx'],
+    rules: {
+      'no-restricted-imports': [
+        'error',
+        {
+          patterns: [
+            {
+              group: ['collector-claude-web', 'collector-chatgpt-web', 'collector-chatgpt-scrape'],
+              message: 'Extension-only collectors cannot be imported into core packages. Core packages must remain runtime-agnostic.'
+            }
+          ]
+        }
+      ]
+    }
+  },
   prettier
 ];

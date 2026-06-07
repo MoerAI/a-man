@@ -1,0 +1,30 @@
+{
+  "name": "ingestion-api",
+  "version": "0.0.1",
+  "private": true,
+  "description": "Server-side ingestion API for signed normalized metrics",
+  "type": "module",
+  "main": "src/ingest.ts",
+  "exports": {
+    ".": "./src/ingest.ts",
+    "./replay": "./src/replay.ts",
+    "./routes/ingest": "./src/routes/ingest.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "build": "echo 'No build needed for ingestion-api app'"
+  },
+  "dependencies": {
+    "db": "workspace:*",
+    "hmac": "workspace:*",
+    "secret-guard": "workspace:*",
+    "shared-schema": "workspace:*",
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "typescript": "^5.4.0",
+    "vitest": "^1.0.0"
+  }
+}

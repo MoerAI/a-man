@@ -1,0 +1,28 @@
+{
+  "name": "collector-chatgpt",
+  "version": "0.0.1",
+  "private": true,
+  "description": "ChatGPT Plus usage DOM extractor (extension-side, disallowed tier, best-effort fallback collector)",
+  "type": "module",
+  "main": "src/index.ts",
+  "exports": {
+    ".": "./src/index.ts",
+    "./extract": "./src/extract.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "build": "echo 'No build needed for collector-chatgpt package'"
+  },
+  "dependencies": {
+    "adapter-core": "workspace:*",
+    "shared-schema": "workspace:*",
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "secret-guard": "workspace:*",
+    "typescript": "^5.4.0",
+    "vitest": "^1.0.0"
+  }
+}
